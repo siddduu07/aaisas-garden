@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>A garden, for you</title>
+<style>
+@font-face{font-family:Cormorant;font-style:italic;font-weight:500;src:url(__FONT__) format("woff2")}
+:root{--night:#090a24;--cream:#fff0dc;--rose:#ff9db0;--serif:Cormorant,Georgia,serif;--ui:ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--cream);font:16px/1.45 var(--ui)}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s;touch-action:none}.ready #scene{opacity:1}
+.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(transparent 62%,rgba(5,5,24,.72))}
+#intro{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:28px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 50%,rgba(6,6,28,.72),rgba(6,6,28,.12) 65%);transition:opacity .9s,visibility .9s}
+.open #intro{opacity:0;visibility:hidden}
+#title{font:italic 500 clamp(46px,9vw,104px)/1 var(--serif);margin:0;text-wrap:balance;text-shadow:0 2px 40px #05051a}
+button{font:600 16px/1 var(--ui);color:var(--cream);background:rgba(12,12,44,.66);border:1px solid rgba(255,240,220,.28);border-radius:99px;padding:14px 20px;min-height:44px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--cream)}button:active{transform:translateY(1px)}:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.main{background:var(--cream);color:#3a0f33;border-color:var(--cream)}.main:hover{background:#fff}
+.line{position:fixed;left:0;right:0;bottom:calc(9vh + env(safe-area-inset-bottom));padding:0 24px;margin:0;text-align:center;font:italic 500 clamp(27px,4.2vw,46px)/1.15 var(--serif);text-wrap:balance;text-shadow:0 1px 18px #05051a,0 0 3px #05051a;pointer-events:none}
+#cap{opacity:0;transition:opacity .8s}#cap.on{opacity:1}
+#final span{opacity:0;filter:blur(6px);transition:opacity .7s,filter .7s;white-space:pre-wrap}#final.on span{opacity:1;filter:none}
+#bar{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;opacity:0;visibility:hidden;transition:opacity .8s}
+.done #bar{opacity:1;visibility:visible}#bar button{font-size:14px;padding:12px 16px}.done .line{bottom:calc(76px + env(safe-area-inset-bottom))}
+#nogl{position:fixed;inset:0;display:grid;place-content:center;padding:30px;text-align:center}
+</style></head><body>
+<canvas id="scene" aria-label="A moonlit garden of glowing flowers whose petals rise and form a portrait" role="img"></canvas><div class="shade"></div>
+<div id="intro"><h1 id="title">A garden, for you</h1><button id="begin" class="main">Open the garden</button></div>
+<p id="cap" class="line"></p><p id="final" class="line"></p>
+<div id="bar"><button id="replay">Replay</button><button id="mute">Sound off</button></div>
+<div id="nogl" hidden>This garden needs WebGL. Try a current version of Safari, Chrome or Firefox.</div>
+<script>__APP__</script></body></html>
