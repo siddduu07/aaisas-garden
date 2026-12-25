@@ -8,7 +8,7 @@ import { audio } from './audio.js';
 import PETALS from './petals.bin'; // 8 bytes per petal: x, y (uint16), size, r, g, b
 
 const $ = s => document.querySelector(s);
-const cfg = { title: 'A garden, for you', line1: 'One bouquet was never going to be enough,', line2: 'so I grew you a whole garden.', final: 'and it bloomed into you' };
+const cfg = { title: 'Aaisa’s Garden', line1: 'One bouquet was never going to be enough,', line2: 'so I grew you a whole garden.', final: 'and it bloomed into you' };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = Math.min(innerWidth, innerHeight) < 600;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 let seed = 77; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647, RR = (a, b) => a + (b - a) * R();
