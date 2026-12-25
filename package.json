@@ -1,0 +1,2 @@
+{ "name": "aaisas-garden", "private": true, "type": "module", "scripts": { "build": "node build.mjs docs" },
+  "devDependencies": { "three": "0.188.0", "esbuild": "0.28.2", "@fontsource/cormorant": "6.0.0" } }
